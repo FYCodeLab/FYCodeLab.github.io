@@ -43,9 +43,7 @@ header h1{font-size:3rem;margin-bottom:10px;text-shadow:2px 2px 4px rgba(0,0,0,0
 .project-link::after{content:'↗';font-size:0.85rem;}
 .project-link.primary{background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;box-shadow:0 3px 10px rgba(102,126,234,0.4);}
 .project-link.primary:hover{opacity:0.92;transform:translateY(-2px);box-shadow:0 6px 16px rgba(102,126,234,0.5);}
-.status-badge{position:absolute;top:12px;right:12px;padding:4px 8px;border-radius:10px;font-size:0.65rem;font-weight:bold;}
-.status-live{background:#d4edda;color:#155724;}
-.status-new{background:#d1ecf1;color:#0c5460;}
+.theme-badge{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:10px;font-size:0.65rem;font-weight:bold;background:linear-gradient(135deg,#667eea,#764ba2);color:white;}
 .no-results{text-align:center;color:white;font-size:1.2rem;margin:60px 0;opacity:0.8;}
 .clear-search{background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);padding:8px 16px;border-radius:20px;text-decoration:none;display:inline-block;margin-top:20px;transition:all 0.3s ease;cursor:pointer;}
 .clear-search:hover{background:rgba(255,255,255,0.3);}
@@ -76,7 +74,7 @@ header h1{font-size:3rem;margin-bottom:10px;text-shadow:2px 2px 4px rgba(0,0,0,0
   .project-tech{margin-bottom:14px;}
   .project-links{padding-top:12px;}
   .project-link.primary{width:100%;padding:12px 14px;font-size:0.85rem;}
-  .status-badge{position:static;display:inline-block;align-self:flex-start;margin-bottom:10px;font-size:0.62rem;}
+  .theme-badge{position:static;display:inline-block;align-self:flex-start;margin-bottom:10px;font-size:0.62rem;}
   .footer{padding:28px 10px;margin-top:36px;font-size:0.85rem;}
 }
 @media(max-width:380px){
@@ -138,8 +136,6 @@ const I18N = {
     noResults: '🔍 No projects found matching your search',
     showAll: 'Show all projects',
     github: 'GitHub',
-    live: 'LIVE',
-    new: 'NEW',
     footer1: 'Beginner-friendly explanations • Hands-on coding exercises • Real-world applications',
     footer2: 'Have questions or suggestions? Visit'
   },
@@ -153,8 +149,6 @@ const I18N = {
     noResults: '🔍 Aucun projet trouvé pour cette recherche',
     showAll: 'Afficher tous les projets',
     github: 'GitHub',
-    live: 'ACTIF',
-    new: 'NOUVEAU',
     footer1: 'Explications accessibles • Exercices pratiques • Applications concrètes',
     footer2: 'Questions ou suggestions ? Visitez'
   }
@@ -164,7 +158,7 @@ const githubIcon = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.
 
 const projects = [
   {
-    icon:'📘', status:'live', title:'Coding-Intro',
+    icon:'📘', theme:'Programming', title:'Coding-Intro',
     keywords:'coding intro r python programming beginner course tutorial',
     github:'https://github.com/FYCodeLab/coding-intro',
     big:'https://fycodelab.github.io/coding-intro/',
@@ -180,7 +174,7 @@ const projects = [
     }
   },
   {
-    icon:'🔬', status:'new', title:'MalassezAcademy',
+    icon:'🔬', theme:'Biology', title:'MalassezAcademy',
     keywords:'malassezacademy malassez grid counting game cell biology biotechnology p5js interactive',
     github:'https://github.com/FYCodeLab/MalassezAcademy',
     big:'https://fycodelab.github.io/MalassezAcademy/play',
@@ -196,7 +190,7 @@ const projects = [
     }
   },
   {
-    icon:'📝', status:'new', title:'SCORM Mini Editor',
+    icon:'📝', theme:'Education', title:'SCORM Mini Editor',
     keywords:'scorm mini editor moodle supbiotech cell culture course edit zip',
     github:'https://github.com/FYCodeLab/scorm-mini-editor-2',
     big:'https://fycodelab.github.io/scorm-mini-editor-2/',
@@ -212,7 +206,7 @@ const projects = [
     }
   },
   {
-    icon:'🍬', status:'live', title:'SweetSpot',
+    icon:'🍬', theme:'Fun', title:'SweetSpot',
     keywords:'sweetspot data aggregation statistics ggplot r visualization sweet jar experiment',
     github:'https://github.com/FYCodeLab/SweetSpot/',
     big:'https://fycodelab.github.io/SweetSpot/',
@@ -228,7 +222,7 @@ const projects = [
     }
   },
   {
-    icon:'🧬', status:'live', title:'Intro to Biopython',
+    icon:'🧬', theme:'Programming', title:'Intro to Biopython',
     keywords:'biopython genomics bioinformatics ncbi python dna sequence',
     github:'https://github.com/FYCodeLab/intro-biopython',
     big:'https://github.com/FYCodeLab/intro-biopython',
@@ -244,7 +238,7 @@ const projects = [
     }
   },
   {
-    icon:'🤖', status:'live', title:'Vibe Robotics',
+    icon:'🤖', theme:'Electronics', title:'Vibe Robotics',
     keywords:'vibe robotics espy microelectronics circuitpython esp32 iot led games clock timer',
     github:'https://github.com/FYCodeLab/vibe-robotics',
     big:'https://github.com/FYCodeLab/vibe-robotics/tree/main/exemples',
@@ -260,7 +254,7 @@ const projects = [
     }
   },
   {
-    icon:'🔲', status:'live', title:'MicroMatrix',
+    icon:'🔲', theme:'Electronics', title:'MicroMatrix',
     keywords:'micromatrix esp32 circuitpython led matrix robotics electronics education audioguide',
     github:'https://github.com/FYCodeLab/micromatrix',
     big:'https://fycodelab.github.io/micromatrix/',
@@ -276,7 +270,7 @@ const projects = [
     }
   },
   {
-    icon:'🤖', status:'live', title:'pinGPT',
+    icon:'🤖', theme:'Electronics', title:'pinGPT',
     keywords:'pingpt esp32 llm ai robotics electronics circuitpython tutor prototyping',
     github:'https://github.com/FYCodeLab/pinGPT',
     big:'https://pingpt.lovable.app/',
@@ -292,7 +286,7 @@ const projects = [
     }
   },
   {
-    icon:'🔎', status:'new', title:'PhinDer',
+    icon:'🔎', theme:'Research', title:'PhinDer',
     keywords:'phinder phd theses france theses.fr doctoral database names search tool',
     github:'https://github.com/FYCodeLab/PhinDer',
     big:'https://github.com/FYCodeLab/PhinDer',
@@ -308,7 +302,7 @@ const projects = [
     }
   },
   {
-    icon:'🧪', status:'live', title:'SupBiotech Projects',
+    icon:'🧪', theme:'Science', title:'SupBiotech Projects',
     keywords:'supbiotech biotechnology research science education journal undergraduate student',
     github:'https://github.com/SupBiotech-Projects',
     big:'https://supbiotech-projects.github.io/',
@@ -324,7 +318,7 @@ const projects = [
     }
   },
   {
-    icon:'🔒', status:'new', title:'SafeSeal',
+    icon:'🔒', theme:'Security', title:'SafeSeal',
     keywords:'safeseal presentation protection security slides powerpoint ppt distribution',
     github:'https://github.com/FYCodeLab/SafeSeal',
     big:'https://safeseal-7lxz.onrender.com/',
@@ -340,7 +334,7 @@ const projects = [
     }
   },
   {
-    icon:'🦻', status:'new', title:'Babili',
+    icon:'🦻', theme:'Accessibility', title:'Babili',
     keywords:'babili communication hearing loss accessibility audio phone amplification elderly',
     github:'https://github.com/FYCodeLab/babili',
     big:'https://babili.fr/',
@@ -356,7 +350,7 @@ const projects = [
     }
   },
   {
-    icon:'🎮', status:'new', title:'Advent Roblox',
+    icon:'🎮', theme:'Fun', title:'Advent Roblox',
     keywords:'advent roblox game holiday christmas missions puzzles enigma daily challenges calendar calendrier',
     github:'https://github.com/FYCodeLab/roblox-avent',
     big:'https://github.com/FYCodeLab/roblox-avent',
@@ -372,7 +366,7 @@ const projects = [
     }
   },
   {
-    icon:'🗺️', status:'new', title:'Chasse au Trésor',
+    icon:'🗺️', theme:'Fun', title:'Chasse au Trésor',
     keywords:'chasse tresor treasure hunt assistant outdoor web clues audio codes scavenger',
     github:'https://github.com/FYCodeLab/tresor2025',
     big:'https://fycodelab.github.io/tresor2025/',
@@ -388,7 +382,7 @@ const projects = [
     }
   },
   {
-    icon:'🎄', status:'new', title:'Aventopedia',
+    icon:'🎄', theme:'Fun', title:'Aventopedia',
     keywords:'aventopedia advent calendar calendriers avent christmas noel gifts guides',
     github:'https://github.com/FYCodeLab/aventopedia',
     big:'https://aventopedia.netlify.app/',
@@ -404,7 +398,7 @@ const projects = [
     }
   },
   {
-    icon:'🇳🇴', status:'new', title:'Norvège 2026',
+    icon:'🇳🇴', theme:'Travel', title:'Norvège 2026',
     keywords:'norvege norway trip guide itinerary travel map leaflet roadtrip prototype',
     github:'https://github.com/FYCodeLab/FYCodeLab.github.io/tree/main/norvege',
     big:'https://fycodelab.github.io/norvege/',
@@ -420,7 +414,7 @@ const projects = [
     }
   },
   {
-    icon:'🐘', status:'new', title:'StoreIt',
+    icon:'🐘', theme:'Productivity', title:'StoreIt',
     keywords:'storeit events contacts email excel ai extraction windows app download',
     github:'https://github.com/FYCodeLab/StoreIt',
     big:'https://fycodelab.github.io/StoreIt/',
@@ -436,7 +430,7 @@ const projects = [
     }
   },
   {
-    icon:'👁️', status:'new', title:'HTML View',
+    icon:'👁️', theme:'Programming', title:'HTML View',
     keywords:'htmlview html viewer test tool preview render paste code safe mode iframe',
     github:'https://github.com/FYCodeLab/FYCodeLab.github.io/tree/main/htmlview',
     big:'https://fycodelab.github.io/htmlview/',
@@ -452,7 +446,7 @@ const projects = [
     }
   },
   {
-    icon:'✈️', status:'new', title:'Kit calendrier de l’Avent',
+    icon:'✈️', theme:'Fun', title:'Kit calendrier de l’Avent',
     keywords:'avent aviation advent calendar kit clamart investigation enquête trésor pdf',
     github:'https://github.com/FYCodeLab/FYCodeLab.github.io/tree/main/avent-aviation',
     big:'https://fycodelab.github.io/avent-aviation/Avent_2026_v9_0_vc9h.pdf',
@@ -480,10 +474,9 @@ function t(key){ return I18N[currentLang][key]; }
 function renderCards(){
   projectsGrid.innerHTML = projects.map((p, index) => {
     const lang = p[currentLang];
-    const statusLabel = p.status === 'live' ? t('live') : t('new');
     return `
       <div class="project-box" data-index="${index}">
-        <div class="status-badge status-${p.status}">${statusLabel}</div>
+        <div class="theme-badge">${p.theme}</div>
         <div class="project-header">
           <div class="project-icon">${p.icon}</div>
           <div class="project-info">
